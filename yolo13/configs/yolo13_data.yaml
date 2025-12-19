@@ -1,0 +1,42 @@
+# yolo13_data.yaml
+
+# Root directory (Adjust for Colab paths)
+path: /content/datasets
+
+# Task 1: Detection (COCO)
+detect:
+  train: coco/images/train2017
+  val: coco/images/val2017
+  names: 
+    0: person
+    1: bicycle
+    2: car
+    # ... (You can fill rest or load dynamically) ...
+
+# Task 2: Segmentation (Cityscapes)
+segment:
+  train_img: cityscapes/leftImg8bit/train
+  train_mask: cityscapes/gtFine/train
+  names:
+    0: road
+    1: sidewalk
+    2: building
+
+# Task 3: Depth (NYU Depth V2 or KITTI)
+depth:
+  train_img: nyu_depth_v2/images
+  train_depth: nyu_depth_v2/depths
+
+# Task 4: SLAM (TUM RGB-D or Synthetic)
+slam:
+  train_img: tum_rgbd/rgb
+  # Requires pose files and intrinsics, typically handled in loader logic
+
+# Task 5: Tracking (MOT17/20)
+track:
+  train: mot17/train
+
+# Evaluation Configuration
+test:
+  noise_benchmark: True # Enable noise injection testing
+  noise_types: ['gaussian', 'motion_blur', 'low_light', 'fog', 'jpeg']

@@ -1,0 +1,10 @@
+torch>=1.10.0
+torchvision
+numpy
+opencv-python
+matplotlib
+PyYAML
+tqdm
+onnx
+onnxscript
+onnxruntime
